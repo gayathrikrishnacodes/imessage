@@ -46,6 +46,7 @@ const startServer = async () => {
 
         app.listen(PORT, () => {
             console.log("Server is running on PORT", PORT);
+            job.start();
         });
 
     } catch (error) {
