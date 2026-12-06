@@ -8,7 +8,7 @@ export async function connectDB(){
         }
         const con= await mongoose.connect(mongoUri);
 
-
+ 
         console.log("Mongo URI exists:", !!process.env.MONGO_URI);
 console.log(
   "Mongo host:",
