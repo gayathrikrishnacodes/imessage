@@ -6,6 +6,8 @@ import cors from "cors";
 import dns from "node:dns";
 import User from './models/user.model.js';
 
+import clerkWebhooks from "./webhooks/clerk.webhook.js"
+import authRoutes from "./routes/auth.route.js";
 import job from "./lib/cron.js";
 import { clerkMiddleware } from "@clerk/express";
 // dns.setServers(["1.1.1.1", "8.8.8.8"]);
@@ -32,7 +34,7 @@ app.get("/health", (req, res) => {
     res.status(200).json({ok:true});
 });
 
-
+app.get("/api/auth",authRoutes)
 //if the public directory exists, serve the static files
 //this is for the production build
 
