@@ -5,6 +5,7 @@ import "dotenv/config";
 import cors from "cors";
 import dns from "node:dns";
 import User from './models/user.model.js';
+import messageRoutes from "./routes/message.route.js"
 
 import clerkWebhooks from "./webhooks/clerk.webhook.js"
 import authRoutes from "./routes/auth.route.js";
@@ -34,7 +35,9 @@ app.get("/health", (req, res) => {
     res.status(200).json({ok:true});
 });
 
-app.get("/api/auth",authRoutes)
+app.get("/api/auth",authRoutes);
+app.get("/api/messages",messageRoutes)
+
 //if the public directory exists, serve the static files
 //this is for the production build
 
