@@ -16,8 +16,9 @@ import { clerkMiddleware } from "@clerk/express";
 import fs from 'fs';
 import path from 'path';
 import clerkWebhook from "./webhooks/clerk.webhook.js"
+import { server } from "./lib/socket.js";
 
-const app = express();
+// const app = express();
 const PORT =process.env.PORT;
 const FRONTEND_URL =process.env.FRONTEND_URL;
 const publicDir=path.join(process.cwd(),"public");
@@ -51,7 +52,7 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        app.listen(PORT, () => {
+        server.listen(PORT, () => {
             console.log("Server is running on PORT", PORT);
             job.start();
         });

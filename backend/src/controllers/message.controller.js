@@ -1,3 +1,5 @@
+import { getReceiverSocketId } from "../lib/socket";
+
 export async function getUsersForSidebar(req,res){
     try {
         const loggedInUserId= req.user._id;
@@ -80,6 +82,14 @@ const newMessage = new Message({
     senderId,receivedId,text,Image:imageUrl,video:videoUrl,
 })
 await newMessage.save();
+
+const receiverSocketId=getReceiverSocketId(receivedId);
+
+//only snd the msg in realtime if user is online
+if (receiverSocketId){
+    io.to(receiverSocketId).emit("newMessage", newMessage);
+}
+
 
 //todo realtime with socket io;
 
