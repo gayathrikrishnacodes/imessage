@@ -1,45 +1,23 @@
-// @import './App.css'
-import{Button} from "@heroui/react";
-import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
+import { Navigate, Route, Routes } from "react-router-dom";
+import "./App.css";
+import Home from "./pages/home/Home";
+import Login from "./pages/login/Login";
+import SignUp from "./pages/signup/SignUp";
+import { Toaster } from "react-hot-toast";
+import { useAuthContext } from "./context/AuthContext";
 
 function App() {
-
-  return (
-   <div>
-    <h1 className='text-4xl text-red-500 bg-blue-400'>My App</h1>
-    <Button>My Button</Button>
-          <header>
-        <Show when="signed-out">
-          <SignInButton mode='modal' />
-          <SignUpButton mode='modal' />
-        </Show>
-        <Show when="signed-in">
-          <UserButton />
-        </Show>
-      </header>
-   </div>
-  )
+	const { authUser } = useAuthContext();
+	return (
+		<div className='p-4 h-screen flex items-center justify-center'>
+			<Routes>
+				<Route path='/' element={authUser ? <Home /> : <Navigate to={"/login"} />} />
+				<Route path='/login' element={authUser ? <Navigate to='/' /> : <Login />} />
+				<Route path='/signup' element={authUser ? <Navigate to='/' /> : <SignUp />} />
+			</Routes>
+			<Toaster />
+		</div>
+	);
 }
 
-export default App
-
-
-
-// import './App.css'
-// import { useAuth } from '@clerk/react'
-
-// function App() {
-//   const { isLoaded, isSignedIn, userId } = useAuth()
-
-//   return (
-//     <div>
-//       <h1>My App</h1>
-
-//       <p>Clerk Loaded: {String(isLoaded)}</p>
-//       <p>Signed In: {String(isSignedIn)}</p>
-//       <p>User ID: {userId || 'No user ID'}</p>
-//     </div>
-//   )
-// }
-
-// export default App
+export default App;
